@@ -3,6 +3,7 @@ import { schema } from "./schemas/Authschema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "@tanstack/react-query";
 import toast from "react-hot-toast";
+import FeedbackList from "./FeedbackList";
 
 const App = () => {
   const {
@@ -64,7 +65,7 @@ const App = () => {
   };
 
   return (
-    <div className=" bg-[#0A0D17] font-[inter] flex h-[100vdh] pb-[100px]  ">
+    <div className=" bg-[#0A0D17] font-[inter] flex h-[100dvh] min-h-[1000px] pb-[100px] flex-col justify-center">
       <div className="w-max-[1500px] mx-auto flex flex-col text-center">
         <h2>
           <span className="text-transparent bg-clip-text bg-linear-to-r from-[#FFFFFF] via-[#FFFFFF] to-[#A604F2] text-[82px] font-[inter-extrabold] ">
@@ -89,27 +90,31 @@ const App = () => {
               className="flex flex-col space-y-[14px]"
             >
               <div className="grid grid-cols-2 gap-[14px]">
-                <input
-                  className="border border-[#FFFFFF20] bg-[#FFFFFF0D] placeholder-[#FFFFFF60] text-[15px] py-[12px] px-[14px] font-[400px] rounded-[5px] text-white"
-                  type="text"
-                  placeholder="Last Name"
-                  {...register("lastName")}
-                />
-                {errors.lastName && (
-                  <p className="text-red-500 text-sm">
-                    {errors.lastName.message}
-                  </p>
-                )}
-                <input
-                  className="border border-[#FFFFFF20] bg-[#FFFFFF0D] placeholder-[#FFFFFF60] text-[15px] py-[12px] px-[14px] font-[400px] rounded-[5px] text-white"
-                  placeholder="First Name"
-                  {...register("firstName")}
-                />
-                {errors.firstName && (
-                  <p className="text-red-500 text-sm">
-                    {errors.firstName.message}
-                  </p>
-                )}
+                <div>
+                  <input
+                    className="border border-[#FFFFFF20] bg-[#FFFFFF0D] placeholder-[#FFFFFF60] text-[15px] py-[12px] px-[14px] font-[400px] rounded-[5px] text-white w-full"
+                    type="text"
+                    placeholder="Last Name"
+                    {...register("lastName")}
+                  />
+                  {errors.lastName && (
+                    <p className="text-red-500 text-sm">
+                      {errors.lastName.message}
+                    </p>
+                  )}
+                </div>
+                <div>
+                  <input
+                    className="border border-[#FFFFFF20] bg-[#FFFFFF0D] placeholder-[#FFFFFF60] text-[15px] py-[12px] px-[14px] font-[400px] rounded-[5px] text-white w-full"
+                    placeholder="First Name"
+                    {...register("firstName")}
+                  />
+                  {errors.firstName && (
+                    <p className="text-red-500 text-sm">
+                      {errors.firstName.message}
+                    </p>
+                  )}
+                </div>
               </div>
               <input
                 className="border border-[#FFFFFF20] bg-[#FFFFFF0D] placeholder-[#FFFFFF60] text-[15px] py-[12px] px-[14px] font-[400px] rounded-[5px] text-white"
@@ -178,6 +183,7 @@ const App = () => {
           </div>
         </div>
       </div>
+      <FeedbackList />
     </div>
   );
 };
